@@ -1,0 +1,35 @@
+import pandas as pd
+import numpy as np
+data = {
+    'Customer': ['A', 'B', 'C', 'D', 'E'],
+    'Age': [25, 30, np.nan, 40, 35],
+    'Salary': [30000, 45000, 50000, np.nan, 60000],
+    'City': ['Bangalore', 'Mysore', 'Bangalore', 'Mangalore', 'Mysore']
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+# Check missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Fill missing Age with mean
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+# Fill missing Salary with median
+df['Salary'] = df['Salary'].fillna(df['Salary'].median())
+print("\nAfter Filling Missing Values:")
+print(df)
+
+# Remove duplicate records
+df = df.drop_duplicates()
+
+# Convert Age to integer
+df['Age'] = df['Age'].astype(int)
+print("\nCleaned Dataset:")
+print(df)
+
+df.to_csv("cleaned_business_dataset.csv")
